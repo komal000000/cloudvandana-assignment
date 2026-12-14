@@ -132,7 +132,8 @@ app.put('/api/records/:object/:id', async (req, res) => {
 
 // Delete
 app.delete('/api/records/:object/:id', async (req, res) => {
-  if (!req.session.accessToken) return res.status(401).json({ error: 'Not logged in' });
+  if (!req.session.accessTo
+    ken) return res.status(401).json({ error: 'Not logged in' });
   try {
     const conn = getConnection(req);
     const result = await conn.sobject(req.params.object).destroy(req.params.id);
@@ -142,7 +143,10 @@ app.delete('/api/records/:object/:id', async (req, res) => {
   }
 });
 
-app.get('*', (req, res) => {
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api') || req.path.startsWith('/oauth')) {
+    return next();
+  }
   res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
 });
 
