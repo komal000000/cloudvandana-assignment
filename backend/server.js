@@ -15,8 +15,13 @@ app.use(express.json());
 app.use(session({
   secret: process.env.SESSION_SECRET,
   resave: false,
-  saveUninitialized: true,
-  cookie: { secure: false } // set true only in production with HTTPS
+  saveUninitialized: false,
+  proxy: true,  // Key: trust Render's reverse proxy
+  cookie: {
+    secure: true,        // Render uses HTTPS, must be true
+    sameSite: 'none',    // Cross-domain must be none
+    httpOnly: true
+  }
 }));
 
 const oauth2 = new jsforce.OAuth2({
