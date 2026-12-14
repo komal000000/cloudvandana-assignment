@@ -16,10 +16,10 @@ app.use(session({
   secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
-  proxy: true,  // Key: trust Render's reverse proxy
+  proxy: true,
   cookie: {
-    secure: true,        // Render uses HTTPS, must be true
-    sameSite: 'none',    // Cross-domain must be none
+    secure: true,
+    sameSite: 'none',
     httpOnly: true
   }
 }));
