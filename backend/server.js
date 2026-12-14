@@ -1,4 +1,6 @@
 require('dotenv').config();
+const path = require('path');
+app.use(express.static(path.join(__dirname, '../frontend/dist')));
 const crypto = require('crypto');
 const express = require('express');
 const cors = require('cors');
@@ -12,6 +14,7 @@ app.use(cors({
   credentials: true
 }));
 app.use(express.json());
+app.use(express.static(path.join(__dirname, '../frontend/dist')));
 app.use(session({
   secret: process.env.SESSION_SECRET,
   resave: false,
@@ -137,6 +140,10 @@ app.delete('/api/records/:object/:id', async (req, res) => {
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
+});
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
 });
 
 app.listen(process.env.PORT, () => {
