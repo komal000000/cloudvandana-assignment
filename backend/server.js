@@ -1,7 +1,6 @@
 require('dotenv').config();
-const path = require('path');
-app.use(express.static(path.join(__dirname, '../frontend/dist')));
 const crypto = require('crypto');
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const session = require('express-session');
@@ -132,8 +131,7 @@ app.put('/api/records/:object/:id', async (req, res) => {
 
 // Delete
 app.delete('/api/records/:object/:id', async (req, res) => {
-  if (!req.session.accessTo
-    ken) return res.status(401).json({ error: 'Not logged in' });
+  if (!req.session.accessToken) return res.status(401).json({ error: 'Not logged in' });
   try {
     const conn = getConnection(req);
     const result = await conn.sobject(req.params.object).destroy(req.params.id);
@@ -150,6 +148,6 @@ app.use((req, res, next) => {
   res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
 });
 
-app.listen(process.env.PORT, () => {
-  console.log(`Backend running on http://localhost:${process.env.PORT}`);
+app.listen(process.env.PORT || 5000, '0.0.0.0', () => {
+  console.log(`Backend running on port ${process.env.PORT || 5000}`);
 });
